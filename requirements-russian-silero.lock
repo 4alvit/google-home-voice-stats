@@ -357,7 +357,7 @@ typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
     # via torch
-wyoming==1.11.0 \
-    --hash=sha256:0b4aec998e7410228d1090edadb3ffb09fb37d66fa30746682e6585f89e3dad8 \
-    --hash=sha256:ece5ef85603d81118bc2d50679ad1aede87bf24f6ac5ea710ad94577d20168dd
+wyoming==1.12.0 \
+    --hash=sha256:1b2a271bb1c487ec8daff9149be47c70bece010941b5c30eb558152460632a81 \
+    --hash=sha256:9100819d7914f6f0776508b701f378622fd321db1289cbc7e04c7570000e8f04
     # via -r requirements-russian-silero.in
