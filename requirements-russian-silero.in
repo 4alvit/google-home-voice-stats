@@ -3,4 +3,4 @@
 torch==2.15.0+cpu
 numpy==2.4.6
 scipy==1.17.1
-wyoming==1.11.0
+wyoming==1.12.0
