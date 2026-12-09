@@ -8,11 +8,12 @@ import logging
 import multiprocessing as mp
 import os
 import signal
-import ssl
 import sys
 from pathlib import Path
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from .tls_policy import server_context
 import wave
 
 LOG = logging.getLogger("igw_kitten")
@@ -140,11 +141,11 @@ class Synthesizer:
 
 class SpeechServer(ThreadingHTTPServer):
     daemon_threads = True
-    def __init__(self, address, synthesizer, token, *, tls_context):
+    def __init__(self, address, synthesizer, token, *, tls_context, handler_class=None):
         self.synthesizer, self.token = synthesizer, token
         self.tls_context = tls_context
         self.slots = threading.BoundedSemaphore(8)
-        super().__init__(address, SpeechHandler)
+        super().__init__(address, handler_class or SpeechHandler)
 
     def process_request(self, request, client_address):
         if not self.slots.acquire(False):
@@ -223,6 +224,8 @@ class SpeechHandler(BaseHTTPRequestHandler):
             return
         try:
             audio = self.server.synthesizer.generate(body["text"])
+        except ValueError:
+            self._send(400)
         except BusyError:
             self._send(503)
         except RuntimeError:
@@ -232,10 +235,7 @@ class SpeechHandler(BaseHTTPRequestHandler):
 
 
 def server_tls_context(cert_file, key_file):
-    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    context.minimum_version = ssl.TLSVersion.TLSv1_2
-    context.load_cert_chain(certfile=cert_file, keyfile=key_file)
-    return context
+    return server_context(cert_file, key_file)
 
 
 def main():
