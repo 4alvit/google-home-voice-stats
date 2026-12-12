@@ -12,7 +12,7 @@ dependencies = ["cryptography==50.0.2; sys_platform != 'darwin' or platform_mach
 [project.optional-dependencies]
 test = ["Jinja2==3.1.6", "PyYAML==6.0.4", "Pillow==13.0.0", "PyChromecast==14.1.1", "wyoming==1.12.0"]
 cast = ["PyChromecast==14.1.1", "Pillow==13.0.0"]
-piper = ["piper-tts==1.9.0"]
+piper = ["piper-tts==1.9.1"]
 russian-speech = ["wyoming==1.12.0"]
 
 [project.scripts]
