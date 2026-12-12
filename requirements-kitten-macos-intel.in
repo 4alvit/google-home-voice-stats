@@ -4,4 +4,4 @@ espeakng-loader==0.2.4
 phonemizer==3.6.0
 soundfile==0.14.0
 numpy==2.4.6
-huggingface-hub==2.5.0
+huggingface-hub==2.7.0
