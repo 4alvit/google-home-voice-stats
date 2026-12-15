@@ -75,11 +75,13 @@ class ProjectVersioningTest(unittest.TestCase):
             self.base, channel, sequence, self.sha, self.policy, 7
         )
         (self.root / ".release-plan.json").write_text(json.dumps(plan))
+        # apply_release_plan stamps a single-source tree and syncs a legacy one,
+        # so the same call serves both shapes; the legacy `sync` refuses a tree
+        # that declares version_state, which this repository now does.
         subprocess.run(
             [
                 sys.executable,
-                str(self.root / "scripts/version_plan.py"),
-                "sync",
+                str(self.root / "scripts/apply_release_plan.py"),
                 "--root",
                 str(self.root),
                 "--plan",
