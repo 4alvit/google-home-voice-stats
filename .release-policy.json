@@ -57,13 +57,13 @@
         "ecosystem": "pep440"
       }
     ],
-    "toolkit_revision": "e53175c7ac533de8783c494b52c6c9f1ef67efa6",
+    "toolkit_revision": "ac435cf0038e3f886abe660ec34c8d769ce0d505",
     "required_build_receipts": [
       "release-inputs-package.json"
     ]
   },
   "fuzzing": {
-    "toolkit_ref": "e53175c7ac533de8783c494b52c6c9f1ef67efa6"
+    "toolkit_ref": "ac435cf0038e3f886abe660ec34c8d769ce0d505"
   },
   "change_scope": {
     "documentation_paths": [
