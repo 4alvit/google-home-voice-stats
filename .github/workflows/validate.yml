@@ -13,7 +13,7 @@ permissions:
 jobs:
   validate:
     name: Repository validation
-    uses: ./.github/workflows/toolkit-runner-ladder-3eae04fdf902899e3eecfd9a89d7f0a29a391e65.yml
+    uses: ./.github/workflows/toolkit-runner-ladder-943d034ed9ec5ec92490f22e5cc7e6f9d244e1fd.yml
     permissions:
       contents: read
       actions: write
