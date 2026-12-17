@@ -14,7 +14,7 @@ permissions:
 jobs:
   test:
     name: test
-    uses: ./.github/workflows/toolkit-runner-ladder-89b4bf4acc70d715ee546e264a837f18adbc4add.yml
+    uses: ./.github/workflows/toolkit-runner-ladder-6340be591c49134cf3dbf4d00959ef54c6edb6eb.yml
     permissions:
       contents: read
       actions: write
